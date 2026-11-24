@@ -86,7 +86,6 @@ public enum ArmasListas {
         this.dano = dano;
         this.defesa = defesa;
         this.modelo_ataque = setor_arma.modelo_ataque;
-        this.alcance = setor_arma.alcance;
         this.codigo_item = codigo_item;
 
     }

@@ -30,6 +30,11 @@ public class Mapa {
         this.mapa_ataque = new int [20][20];
 
     }
+
+    public int[][] getMapa_atual() {
+        return mapa_atual;
+    }
+
     public void desenhar_mapa(){
         for (int i = 0; this.mapa_atual.length > i; i++){
             for (int j  = 0; this.mapa_atual[i].length > j; j++){
@@ -48,14 +53,14 @@ public class Mapa {
         }
     }
     //Transformar a partir do for na lista de criaturas do mapa
-    public void posicionarPlayer(Player pessoa) {
+    public void posicionarEntidade(Entidade pessoa, int[][] mapa_base) {
 
         int y = pessoa.posicao[0];
         int x = pessoa.posicao[1];
 
         this.resetarMapa();
 
-        while (this.mapa_atual[y][x] == 1){
+        while (mapa_base[y][x] == 1){
 
             // tenta valores brancos da esquerda e direita
             if (pessoa.posicao[0]+1<10){
@@ -77,8 +82,8 @@ public class Mapa {
                 x = pessoa.posicao[0];
             }
         }
-        if (this.mapa_atual[x][y] == 0) {
-            this.mapa_atual[x][y] = 2;
+        if (mapa_base[x][y] == 0) {
+            mapa_base[x][y] = 2;
         }
         this.desenhar_mapa();
 
@@ -88,18 +93,24 @@ public class Mapa {
             this.mapa_atual[i] = this.mapa_antigo[i].clone();
         }
     }
-    public void adicionarAoMapa(Entidade entidade){
-        this.quantidade_de_entidades = this.quantidade_de_entidades + 1;
-        this.lista_criaturas_no_mapa[this.quantidade_de_entidades-1] = entidade;
-    }
     public void posicionarEntidades(){
         for (int i = 0; lista_criaturas_no_mapa.length > i; i++){
             int y = this.lista_criaturas_no_mapa[i].posicao[0];
             int x = this.lista_criaturas_no_mapa[i].posicao[1];
             if (this.mapa_atual[x][y] == 0) {
-                this.mapa_atual[x][y] = 2;
+                if (lista_criaturas_no_mapa[i] == Entidade.Player){
+                    this.mapa_atual[x][y] = 2;
+                } else if (lista_criaturas_no_mapa[i] == Entidade.Inimigo) {
+                    this.mapa_atual[x][y] = 4;
+                } else if (lista_criaturas_no_mapa[i] == Entidade.Item) {
+                    this.mapa_atual[x][y] = 5;
+                }
+
             }
             this.desenhar_mapa();
         }
+    }
+    public void posicionarAtaque(Entidade entidade, int tipo_ataque, int direcao){
+        posicionarEntidade(entidade, mapa_ataque);
     }
 }

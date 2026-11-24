@@ -13,29 +13,127 @@ package Itens.Armas;
 //Revisar os ataques e modelos para fazer mais lógica
 // Padronizar range nos tipos de armas
 
+import Entidades.Entidade;
+
 public enum TipoArmas {
-    ESPADAS(1, 1),
-    MACHADOS(1, 1),
-    MARTELOS(1, 1),
-    KATANAS(2, 1),
-    LANCAS(3, 2),
-    ALABARDAS(4, 2),
-    FOICES(5, 1),
-    PUNHOS(6, 1),
-    CAJADOS(7, 1),
-    SELOS(0, 1),
-    ESCUDOS(8, 0);
+    ESPADAS(1),
+    MACHADOS(1),
+    MARTELOS(1),
+    KATANAS(2),
+    LANCAS(3),
+    ALABARDAS(4),
+    FOICES(5),
+    PUNHOS(6),
+    CAJADOS(7),
+    SELOS(0),
+    ESCUDOS(8);
 
     // COLOCAR NÍVEL DE ARMAS, MODELO DE ATAQUE E DURABILIDADE
     //int nivel;
-    int modelo_ataque;
-    // Range, de blocos no mapa;
-    int alcance;
+    public int modelo_ataque;
 
 
-    TipoArmas(int modelo_ataque, int alcance){
+    TipoArmas(int modelo_ataque){
         this.modelo_ataque = modelo_ataque;
-        this.alcance = alcance;
 
     }
+
+    public int getModelo_ataque() {
+        return modelo_ataque;
+    }
+    int[][] matriz_1_leve = {
+            { 0, 1, 0},
+            { 0, 2, 0},
+            { 0, 0, 0}
+    };
+
+    int[][] matriz_1_pesada = {
+            { 0, 1, 1},
+            { 0, 2, 0},
+            { 0, 0, 0}
+    };
+
+    int[][] matriz_2_leve = {
+            { 0, 0, 1},
+            { 0, 2, 0},
+            { 0, 0, 0}
+    };
+
+    int[][] matriz_2_pesada = {
+            { 1, 1, 1},
+            { 0, 2, 0},
+            { 0, 0, 0}
+    };
+
+    int[][] matriz_3_leve = {
+            { 0, 1, 0},
+            { 0, 1, 0},
+            { 0, 2, 0}
+    };
+
+    int[][] matriz_3_pesada = {
+            { 1, 1, 1},
+            { 1, 1, 0},
+            { 2, 0, 0}
+    };
+
+    int[][] matriz_4_leve = {
+            { 0, 1, 1},
+            { 0, 1, 1},
+            { 0, 2, 0}
+    };
+
+    int[][] matriz_4_pesada = {
+            { 1, 1, 1},
+            { 1, 2, 1},
+            { 1, 1, 1}
+    };
+
+    int[][] matriz_5_leve = {
+            { 0, 1, 1},
+            { 0, 1, 0},
+            { 0, 2, 0}
+    };
+
+    int[][] matriz_5_pesada = {
+            { 1, 1, 1},
+            { 0, 1, 1},
+            { 0, 2, 0}
+    };
+
+    int[][] matriz_6_leve = {
+            { 0, 1, 0},
+            { 0, 2, 0},
+            { 0, 0, 0}
+    };
+
+    int[][] matriz_6_pesada = {
+            { 0, 1, 0},
+            { 1, 2, 1},
+            { 0, 1, 0}
+    };
+
+    int[][] matriz_7_leve = {
+            { 0, 1, 0},
+            { 0, 2, 0},
+            { 0, 0, 0}
+    };
+
+    int[][] matriz_7_pesada = {
+            { 0, 1, 0},
+            { 0, 2, 0},
+            { 0, 0, 0}
+    };
+
+    int[][] matriz_8_leve = {
+            { 1, 1, 1},
+            { 1, 2, 1},
+            { 0, 0, 0}
+    };
+
+    int[][] matriz_8_pesada = {
+            { 1, 1, 1},
+            { 1, 2, 1},
+            { 1, 1, 1}
+    };
 }

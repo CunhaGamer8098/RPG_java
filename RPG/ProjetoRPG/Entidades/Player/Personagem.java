@@ -23,19 +23,7 @@ public abstract class Personagem extends Entidade {
         this.expericencia = 0;
     }
 
-    public void descer(){
-        this.posicao[1] = this.posicao[1] + 1;
-    }
-    public void subir(){
 
-        this.posicao[1] = this.posicao[1] - 1;
-    }
-    public void direita(){
-        this.posicao[0] = this.posicao[0] - 1;
-    }
-    public void esquerda(){
-        this.posicao[0] = this.posicao[0] + 1;
-    }
 
 
 

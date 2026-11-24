@@ -12,9 +12,9 @@ public class Main {
         kenan.printarDados();
 
         Mapa cenario1 = new Mapa(TiposDeMapa.ARENA_DOS_CAMPEOES);
-        cenario1.posicionarPlayer(kenan);
+        cenario1.posicionarEntidade(kenan, cenario1.getMapa_atual());
         kenan.direita();
-        cenario1.posicionarPlayer(kenan);
+        cenario1.posicionarEntidade(kenan, cenario1.getMapa_atual());
     }
 
 }
