@@ -8,7 +8,7 @@ public abstract class Entidade {
 
     public String nome;
     protected Estado estado_atual;
-    protected int nivel;
+    public int nivel;
     public int[] posicao;
     protected int vida_max;
     protected int vida_atual;
@@ -17,4 +17,7 @@ public abstract class Entidade {
     protected int mana_max;
     protected int mana_atual;
 
+    public int getCodigoMapa() {
+        // código que deve ser gerado a partir da subclasse
+    }
 }

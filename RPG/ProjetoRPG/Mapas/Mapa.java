@@ -12,6 +12,10 @@ package Mapas;
 import Entidades.Entidade;
 import Entidades.Player.Classes.Player;
 import Entidades.Player.Personagem;
+import Itens.Armas.PadraoAtaque;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class Mapa {
     // Mapas serão criados a partir de uma matriz a qual é definida por zeros e 
@@ -38,6 +42,9 @@ public class Mapa {
     public void desenhar_mapa(){
         for (int i = 0; this.mapa_atual.length > i; i++){
             for (int j  = 0; this.mapa_atual[i].length > j; j++){
+                if (mapa_ataque[i][j] == 7) {
+                    System.out.print("/xx/"); continue;
+                }
                 if (mapa_atual[i][j] == 0){
                     System.out.print("____");
                 } else if (mapa_atual[i][j] == 6) {
@@ -93,24 +100,33 @@ public class Mapa {
             this.mapa_atual[i] = this.mapa_antigo[i].clone();
         }
     }
-    public void posicionarEntidades(){
-        for (int i = 0; lista_criaturas_no_mapa.length > i; i++){
-            int y = this.lista_criaturas_no_mapa[i].posicao[0];
-            int x = this.lista_criaturas_no_mapa[i].posicao[1];
-            if (this.mapa_atual[x][y] == 0) {
-                if (lista_criaturas_no_mapa[i] == Entidade.Player){
-                    this.mapa_atual[x][y] = 2;
-                } else if (lista_criaturas_no_mapa[i] == Entidade.Inimigo) {
-                    this.mapa_atual[x][y] = 4;
-                } else if (lista_criaturas_no_mapa[i] == Entidade.Item) {
-                    this.mapa_atual[x][y] = 5;
-                }
-
-            }
-            this.desenhar_mapa();
-        }
+    public void posicionarEntidades() {
+        resetarMapa();
+        for (Entidade e : lista_criaturas_no_mapa)
+            if (mapa_atual[e.posicao[0]][e.posicao[1]] == 0)
+                mapa_atual[e.posicao[0]][e.posicao[1]] = e.getCodigoMapa();
+        desenhar_mapa();   // once, outside the loop
     }
-    public void posicionarAtaque(Entidade entidade, int tipo_ataque, int direcao){
-        posicionarEntidade(entidade, mapa_ataque);
+    public void posicionarAtaque(Entidade atacante, int[][] padrao, Direcao dir) {
+        mapa_ataque = new int[mapa_atual.length][mapa_atual[0].length];   // clears the previous attack
+        int[][] p = PadraoAtaque.girar(padrao, dir.ordinal());
+        int c = p.length / 2;
+        for (int i = 0; i < p.length; i++)
+            for (int j = 0; j < p[i].length; j++) {
+                if (p[i][j] != 1) continue;
+                int l = atacante.posicao[0] + (i - c);     // [0] = row
+                int col = atacante.posicao[1] + (j - c);   // [1] = column
+                if (dentro(l, col) && mapa_antigo[l][col] != 1) mapa_ataque[l][col] = 7;
+            }
+    }
+
+    private boolean dentro(int l, int c) {
+        return l >= 0 && c >= 0 && l < mapa_atual.length && c < mapa_atual[0].length;
+    }
+    public List<Entidade> alvosAtingidos(Entidade atacante) {
+        List<Entidade> alvos = new ArrayList<>();
+        for (Entidade e : lista_criaturas_no_mapa)
+            if (e != atacante && mapa_ataque[e.posicao[0]][e.posicao[1]] == 7) alvos.add(e);
+        return alvos;
     }
 }
