@@ -13,7 +13,7 @@ public class Main {
 
         Mapa cenario1 = new Mapa(TiposDeMapa.ARENA_DOS_CAMPEOES);
         cenario1.posicionarEntidade(kenan, cenario1.getMapa_atual());
-        kenan.direita();
+        kenan.direita(cenario1);
         cenario1.posicionarEntidade(kenan, cenario1.getMapa_atual());
 
         // A fazer

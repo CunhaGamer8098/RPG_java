@@ -3,6 +3,7 @@ package Entidades;
 import Entidades.Player.Classes.Classes;
 import Entidades.Player.Estado;
 import Itens.Equipados;
+import Mapas.Mapa;
 
 public abstract class Entidade {
 
@@ -17,7 +18,36 @@ public abstract class Entidade {
     protected int mana_max;
     protected int mana_atual;
 
-    public int getCodigoMapa() {
-        // código que deve ser gerado a partir da subclasse
+    public abstract int getCodigoMapa();
+
+    public int[] getPosicao(){
+        return this.posicao;
+    }
+    public void setPosicao(int linha, int coluna) {
+        this.posicao = new int[]{linha, coluna};
+    }
+    public void subir(Mapa mapa) {
+        mover(mapa, -1, 0);
+    }
+
+    public void descer(Mapa mapa) {
+        mover(mapa, 1, 0);
+    }
+
+    public void direita(Mapa mapa) {
+        mover(mapa, 0, 1);
+    }
+
+    public void esquerda(Mapa mapa) {
+        mover(mapa, 0, -1);
+    }
+    private void mover(Mapa mapa, int deltaLinha, int deltaColuna) {
+
+        int linha = this.posicao[0] + deltaLinha;
+        int coluna = this.posicao[1] + deltaColuna;
+
+        if (mapa.posicaoValida(linha, coluna)) {
+            setPosicao(linha, coluna);
+        }
     }
 }

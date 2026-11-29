@@ -16,19 +16,20 @@ import Itens.Armas.PadraoAtaque;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 public class Mapa {
     // Mapas serão criados a partir de uma matriz a qual é definida por zeros e 
     // Variável que categoriza o que está na posição do mapa, sendo esse alterado pelo turno
-    int quantidade_de_entidades;
-    Entidade[] lista_criaturas_no_mapa;
+    List<Entidade> lista_criaturas_no_mapa;
     int[][] mapa_antigo;
     int[][] mapa_atual;
     int[][] mapa_ataque;
 
+    Random random = new Random();
+
     public Mapa(TiposDeMapa mapa){
-        this.quantidade_de_entidades = 0;
-        this.lista_criaturas_no_mapa = null;
+        this.lista_criaturas_no_mapa = new ArrayList<>();
         this.mapa_antigo = mapa.matriz;
         this.mapa_atual = new int [20][20];
         this.mapa_ataque = new int [20][20];
@@ -90,7 +91,7 @@ public class Mapa {
             }
         }
         if (mapa_base[x][y] == 0) {
-            mapa_base[x][y] = 2;
+            mapa_base[x][y] = pessoa.getCodigoMapa();
         }
         this.desenhar_mapa();
 
@@ -98,14 +99,51 @@ public class Mapa {
     public void resetarMapa(){
         for (int i = 0; this.mapa_antigo.length > i; i++){
             this.mapa_atual[i] = this.mapa_antigo[i].clone();
+            this.mapa_ataque[i] = this.mapa_antigo[i].clone();
+
         }
     }
-    public void posicionarEntidades() {
-        resetarMapa();
-        for (Entidade e : lista_criaturas_no_mapa)
-            if (mapa_atual[e.posicao[0]][e.posicao[1]] == 0)
-                mapa_atual[e.posicao[0]][e.posicao[1]] = e.getCodigoMapa();
-        desenhar_mapa();   // once, outside the loop
+    public boolean posicaoValida(int linha, int coluna) {
+
+        // Verifica os limites do mapa
+        if (linha < 0 || linha >= mapa_atual.length) {
+            return false;
+        }
+
+        if (coluna < 0 || coluna >= mapa_atual[linha].length) {
+            return false;
+        }
+
+        // Verifica se o terreno está bloqueado
+        if (mapa_atual[linha][coluna] == 1) {
+            return false;
+        }
+
+        // Verifica se existe outra entidade na posição
+        for (Entidade entidade : lista_criaturas_no_mapa) {
+
+            int[] posicao = entidade.getPosicao();
+
+            if (posicao[0] == linha && posicao[1] == coluna) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+    public void posicionarEntidade(Entidade entidade) {
+
+        int[] posicao = entidade.getPosicao();
+
+        if (!posicaoValida(posicao[0], posicao[1])) {
+            throw new IllegalArgumentException("Posição inválida para a entidade.");
+        }
+
+        entidade.setPosicao(posicao[0],posicao[1]);
+
+        if (!lista_criaturas_no_mapa.contains(entidade)) {
+            lista_criaturas_no_mapa.add(entidade);
+        }
     }
     public void posicionarAtaque(Entidade atacante, int[][] padrao, Direcao dir) {
         mapa_ataque = new int[mapa_atual.length][mapa_atual[0].length];   // clears the previous attack
@@ -129,4 +167,15 @@ public class Mapa {
             if (e != atacante && mapa_ataque[e.posicao[0]][e.posicao[1]] == 7) alvos.add(e);
         return alvos;
     }
+    public int[] sortearPosicaoValida(){
+        int posicaoX = random.nextInt(20);
+        int posicaoY = random.nextInt(20);
+        while (this.mapa_antigo[posicaoX][posicaoY] != 0){
+            posicaoX = random.nextInt(20);
+            posicaoY = random.nextInt(20);
+        }
+        return new int[]{posicaoX, posicaoY};
+
+    }
+
 }

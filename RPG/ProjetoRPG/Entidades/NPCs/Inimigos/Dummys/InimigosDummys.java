@@ -12,12 +12,6 @@ public class InimigosDummys extends NPCs {
 
     ArrayList<Player> players = new ArrayList<>();
 
-    public String nome;
-    Estado estado_atual;
-    protected int nivel;
-    int[] posicao = new int[] {0,0};
-    protected int vida_max;
-    protected int vida_atual;
     int dano_fisico, dano_magico, defesa_fisica, defesa_magica, exp_drop;
     float drop_rate;
     KitsPredefinidos kit;
@@ -36,7 +30,7 @@ public class InimigosDummys extends NPCs {
         this.drop_rate = inimigo.drop_rate;
         this.kit = inimigo.kit;
         this.nivel = this.calcularMediaNivel();
-        this.posicao = mapa.sortearPosicaoValida;
+        this.posicao = mapa.sortearPosicaoValida();
 
         this.atualizarStatusNivel();
 
@@ -63,6 +57,10 @@ public class InimigosDummys extends NPCs {
         }
 
         return soma / players.size();
+    }
+    @Override
+    public int getCodigoMapa() {
+        return 4;
     }
 
 }

@@ -22,9 +22,9 @@ public abstract class Personagem extends Entidade {
         this.estado_atual = Estado.VIVO;
         this.expericencia = 0;
     }
-
-
-
-
+    @Override
+    public int getCodigoMapa() {
+        return 2;
+    }
 
 }
