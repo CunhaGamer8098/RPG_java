@@ -12,7 +12,9 @@ public class Armas {
     int dano;
     int defesa;
     // modelo ataque
-    int modelo_ataque;
+    ModeloAtaque modelo_ataque;
+    String[] matriz_ataque_leve;
+    String[] matriz_ataque_pesado;
     int id_coisa;
 
     public Armas(ArmasListas arma){
@@ -31,4 +33,13 @@ public class Armas {
         this.modelo_ataque = arma.modelo_ataque;
         this.id_coisa = arma.codigo_item;
     }
+
+    public int[][] ataque_leve(){
+        return this.modelo_ataque.getLeve();
+    }
+
+    public int[][] ataque_pesado(){
+        return this.modelo_ataque.getPesada();
+    }
+
 }

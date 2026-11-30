@@ -16,29 +16,29 @@ package Itens.Armas;
 import Entidades.Entidade;
 
 public enum TipoArmas {
-    ESPADAS(1),
-    MACHADOS(1),
-    MARTELOS(1),
-    KATANAS(2),
-    LANCAS(3),
-    ALABARDAS(4),
-    FOICES(5),
-    PUNHOS(6),
-    CAJADOS(7),
-    SELOS(0),
-    ESCUDOS(8);
+    ESPADAS(ModeloAtaque.M1),
+    MACHADOS(ModeloAtaque.M1),
+    MARTELOS(ModeloAtaque.M1),
+    KATANAS(ModeloAtaque.M2),
+    LANCAS(ModeloAtaque.M3),
+    ALABARDAS(ModeloAtaque.M4),
+    FOICES(ModeloAtaque.M5),
+    PUNHOS(ModeloAtaque.M6),
+    CAJADOS(ModeloAtaque.M7),
+    SELOS(ModeloAtaque.M7),
+    ESCUDOS(ModeloAtaque.M8);
 
     // COLOCAR NÍVEL DE ARMAS, MODELO DE ATAQUE E DURABILIDADE
     //int nivel;
-    public int modelo_ataque;
+    public ModeloAtaque modelo_ataque;
 
 
-    TipoArmas(int modelo_ataque){
-        this.modelo_ataque = modelo_ataque;
+    TipoArmas(ModeloAtaque molde){
+        this.modelo_ataque = molde;
 
     }
 
-    public int getModelo_ataque() {
+    public ModeloAtaque getModelo_ataque() {
         return modelo_ataque;
     }
 

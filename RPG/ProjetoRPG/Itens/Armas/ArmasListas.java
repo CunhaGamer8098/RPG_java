@@ -70,7 +70,7 @@ public enum ArmasListas {
     int dano;
     int defesa;
 
-    int modelo_ataque;
+    ModeloAtaque modelo_ataque;
 
     int codigo_item;
 
