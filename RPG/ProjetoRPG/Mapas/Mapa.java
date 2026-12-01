@@ -55,7 +55,7 @@ public class Mapa {
                     System.out.print("-P1-");
                 } else if (mapa_atual[i][j] == 4) {
                     System.out.print("-IN-");
-                }else if (mapa_atual[i][j] == 4) {
+                }else if (mapa_atual[i][j] == 5) {
                     System.out.print("-IT-");
                 }
                 else {
@@ -95,8 +95,8 @@ public class Mapa {
                 x = pessoa.posicao[0];
             }
         }
-        if (mapa_base[x][y] == 0) {
-            mapa_base[x][y] = pessoa.getCodigoMapa();
+        if (this.mapa_atual[x][y] == 0) {
+            this.mapa_atual[x][y] = pessoa.getCodigoMapa();
         }
         this.desenhar_mapa();
 
@@ -107,52 +107,86 @@ public class Mapa {
             
         }
     }
-    public boolean posicaoValida(int linha, int coluna) {
-
-        // Verifica os limites do mapa
-        if (linha < 0 || linha >= mapa_atual.length) {
-            return false;
-        }
-
-        if (coluna < 0 || coluna >= mapa_atual[linha].length) {
-            return false;
-        }
-
-        // Verifica se o terreno está bloqueado
-        if (mapa_atual[linha][coluna] == 1) {
-            return false;
-        }
-
-        // Verifica se existe outra entidade na posição
-        for (Entidade entidade : lista_criaturas_no_mapa) {
-
-            int[] posicao = entidade.getPosicao();
-
-            if (posicao[0] == linha && posicao[1] == coluna) {
-                return false;
-            }
-        }
-
-        return true;
-    }
-    public void posicionarEntidade(Entidade entidade) {
-
-        int[] posicao = entidade.getPosicao();
-
-        if (!posicaoValida(posicao[0], posicao[1])) {
-            System.out.println("Posição inválida para a entidade.");
-        }
-        entidade.setPosicao(posicao[0],posicao[1]);
-
+//    public boolean posicaoValida(int linha, int coluna) {
+//
+//        // Verifica os limites do mapa
+//        if (linha < 0 || linha >= mapa_atual.length) {
+//            return false;
+//        }
+//
+//        if (coluna < 0 || coluna >= mapa_atual[linha].length) {
+//            return false;
+//        }
+//
+//        // Verifica se o terreno está bloqueado
+//        if (mapa_atual[linha][coluna] == 1) {
+//            return false;
+//        }
+//
+//        // Verifica se existe outra entidade na posição
+//        for (Entidade entidade : lista_criaturas_no_mapa) {
+//
+//            int[] posicao = entidade.getPosicao();
+//
+//            if (posicao[0] == linha && posicao[1] == coluna) {
+//                return false;
+//            }
+//        }
+//
+//        return true;
+//    }
+    public void posicionar(Entidade entidade) {
+        // 1) sempre entra na lista
         if (!lista_criaturas_no_mapa.contains(entidade)) {
             lista_criaturas_no_mapa.add(entidade);
         }
+
+        // 2) se a posição for inválida, procura outra
+        int[] p = entidade.getPosicao();
+        if (!posicaoValida(p[0], p[1], entidade)) {
+            System.out.println("Posição inválida " + p[0] + "," + p[1] + " para a entidade, sorteando outra.");
+            int[] nova;
+            do {
+                nova = sortearPosicaoValida();
+            } while (!posicaoValida(nova[0], nova[1], entidade));
+            entidade.setPosicao(nova[0], nova[1]);
+        }
+
+        // 3) redesenha todas as entidades, não só esta
+        posicionarCriaturas();
     }
-    public void posicionarCriaturas (){
-        for (Entidade e: this.lista_criaturas_no_mapa){
-            posicionarEntidade(e, this.mapa_antigo);
+
+    // Coloca a entidade sem resetar o mapa
+    private void colocarNoMapa(Entidade entidade) {
+        int[] p = entidade.getPosicao();
+        mapa_atual[p[0]][p[1]] = entidade.getCodigoMapa();
+    }
+
+    public void posicionarCriaturas() {
+        resetarMapa();
+        for (Entidade e : lista_criaturas_no_mapa) {
+            colocarNoMapa(e);
         }
         desenhar_mapa();
+    }
+
+    // Versão que ignora a própria entidade
+    public boolean posicaoValida(int linha, int coluna, Entidade ignorar) {
+        if (linha < 0 || linha >= mapa_atual.length) return false;
+        if (coluna < 0 || coluna >= mapa_atual[linha].length) return false;
+        if (mapa_antigo[linha][coluna] == 1) return false;   // parede
+
+        for (Entidade e : lista_criaturas_no_mapa) {
+            if (e == ignorar) continue;
+            int[] p = e.getPosicao();
+            if (p[0] == linha && p[1] == coluna) return false;
+        }
+        return true;
+    }
+
+    // Mantém a assinatura antiga funcionando
+    public boolean posicaoValida(int linha, int coluna) {
+        return posicaoValida(linha, coluna, null);
     }
     public void posicionarAtaque(Entidade atacante, int[][] padrao, Direcao dir) {
         mapa_ataque = new int[mapa_atual.length][mapa_atual[0].length];   // clears the previous attack
