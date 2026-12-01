@@ -13,6 +13,7 @@ import Entidades.Entidade;
 import Entidades.Player.Classes.Player;
 import Entidades.Player.Personagem;
 import Itens.Armas.PadraoAtaque;
+import Entidades.Player.Classes.Player;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -99,8 +100,7 @@ public class Mapa {
     public void resetarMapa(){
         for (int i = 0; this.mapa_antigo.length > i; i++){
             this.mapa_atual[i] = this.mapa_antigo[i].clone();
-            this.mapa_ataque[i] = this.mapa_antigo[i].clone();
-
+            
         }
     }
     public boolean posicaoValida(int linha, int coluna) {
@@ -176,6 +176,39 @@ public class Mapa {
         }
         return new int[]{posicaoX, posicaoY};
 
+    }
+    public Direcao calcularDirecao (Entidade vitima, Entidade atacante){
+        // Em funcão do eixo X
+        int distanciaX = atacante.getPosicao[0] - vitima.getPosicao[0];
+        // Em função do eixo Y
+        int distanciaY = atacante.getPosicao[1] - vitima.getPosicao[1];
+        if (distanciaX > 0 && distanciaY == 0){
+            return Direcao.CIMA;
+        }
+        else if(distanciaX < 0 && distanciaY == 0){
+            return Direcao.BAIXO;
+        }
+        
+        else if(distanciaX == 0 && distanciaY > 0){
+            return Direcao.DIREITA;
+        }
+        else if(distanciaX == 0 && distanciaY < 0){
+            return Direcao.ESQUERDA;
+        }
+        else if(distanciaX == distanciaY){
+            return null;
+        }
+        else {
+            return null;
+        }
+    }
+    public Player getPlayer(){
+        for (Entidade entidade: lista_criaturas_no_mapa){
+            if (entidade instanceof Player jogador){
+                return jogador;
+            }
+        }
+        return null;
     }
 
 }
