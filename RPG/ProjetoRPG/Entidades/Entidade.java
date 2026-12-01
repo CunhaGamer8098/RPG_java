@@ -22,8 +22,7 @@ public abstract class Entidade {
     protected int stamina_atual;
     protected int mana_max;
     protected int mana_atual;
-    Armas armaDir, armaEsq;
-    Equipamentos capacete, peitoral, luvas, calcas, botas;
+    Equipados equipado;
 
     public abstract int getCodigoMapa();
 
@@ -57,20 +56,53 @@ public abstract class Entidade {
             setPosicao(linha, coluna);
         }
     }
+    public int gasto(Arma arma){
+        int gasto_total = arma.destreza + arma.forca + arma.defesa;
+    }
     public void atacarArmaDireitaLeve(Mapa mapa, Direcao dir){
-        int[][] matriz = this.armaDir.ataque_leve();
+        int[][] matriz = this.equipado.armaDir.ataque_leve();
         mapa.posicionarAtaque(this, matriz, dir);
+        this.stamina_atual = this.stamina_atual - gasto(this.equipado.armaDir);
     }
     public void atacarArmaDireitaPesado(Mapa mapa, Direcao dir){
-        int[][] matriz = this.armaDir.ataque_pesado();
+        int[][] matriz = this.equipado.armaDir.ataque_pesado();
         mapa.posicionarAtaque(this, matriz, dir);
+        this.stamina_atual = this.stamina_atual - 2*gasto(this.equipado.armaDir);
     }
     public void atacarArmaEsquerdaLeve(Mapa mapa, Direcao dir){
-        int[][] matriz = this.armaEsq.ataque_leve();
+        int[][] matriz = this.equipado.armaEsq.ataque_leve();
         mapa.posicionarAtaque(this, matriz, dir);
+        this.stamina_atual = this.stamina_atual - gasto(this.equipado.armaEsq);
     }
     public void atacarArmaEsquerdaPesado(Mapa mapa, Direcao dir){
-        int[][] matriz = this.armaDir.ataque_pesado();
+        int[][] matriz = this.equipado.armaDir.ataque_pesado();
         mapa.posicionarAtaque(this, matriz, dir);
+        this.stamina_atual = this.stamina_atual - 2*gasto(this.equipado.armaEsq);
+    }
+    public void receberDanoFisico(Arma arma_usada, Entidade atacante){
+        int dano_real = arma_usada.dano*atacante.
+        int media_defesa_armadura = (this.equipado.capacete_atual.def_fis + 
+        this.equipado.peitoral_atual.def_fis + 
+        this.equipado.luvas_atual.def_fis + 
+        this.equipado.calcas_atual.def_fis + 
+        this.equipado.botas_atual.def_fis +)/5;
+
+        int defesa_real = media_defesa_armadura + 
+        this.equipado.arma_atual_dir.defesa + 
+        this.equipado.arma_atual_esq.defesa; 
+        
+    }
+    public void receberDanoMagico(Magia magia_usada, Entidade atacante){
+        int dano_real = magia_usada.dano + atacante.
+        int media_defesa_armadura = (this.equipado.capacete_atual.def_mag + 
+        this.equipado.peitoral_atual.def_mag + 
+        this.equipado.luvas_atual.def_mag + 
+        this.equipado.calcas_atual.def_mag + 
+        this.equipado.botas_atual.def_mag +)/5;
+
+        int defesa_real = media_defesa_armadura + 
+        this.equipado.arma_atual_dir.defesa + 
+        this.equipado.arma_atual_esq.defesa; 
+        
     }
 }

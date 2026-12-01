@@ -102,5 +102,52 @@ public class Player extends Personagem {
         System.out.println("Calças: "+ (this.calcas != null ? this.calcas.getNome() : "Vazio"));
         System.out.println("Botas: "+ (this.botas != null ? this.botas.getNome() : "Vazio"));
     }
+    public void verificarNivel(){
+        int min_exp_atual = this.nivel*100;
+        String selecao;
+        if (this.experiencia>=min_exp_atual){
+            for (this.experiencia>=min_exp_atual){
+                this.nivel = this.nivel+1;
+                System.out.println("Selecione onde o ponto será colocado.")
+                selacao = scanner.nextLine.trim().toUpperCase();
+            try {
+                // Converte para maiúsculo para evitar erro se o usuário digitar em minúsculo
+                Atributo atributoEscolhido = Atributo.valueOf(selecao.trim().toUpperCase());
+
+                switch (atributoEscolhido) {
+                    case VIGOR:
+                        this.vigor++;
+                        break;
+                    case MENTE:
+                        this.mente++;
+                        break;
+                    case RESISTENCIA:
+                        this.resistencia++;
+                        break;
+                    case FORCA:
+                        this.forca++;
+                        break;
+                    case DESTREZA:
+                        this.destreza++;
+                        break;
+                    case INTELIGENCIA:
+                        this.inteligencia++;
+                        break;
+                    case FE:
+                        this.fe++;
+                        break;
+                    case ARCANO:
+                        this.arcano++;
+                        break;
+                }
+            } catch (IllegalArgumentException e) {
+                // Substitui o 'default', pois o valueOf() falha antes de entrar no switch
+                System.out.println("Atributo inválido selecionado.");
+            }
+
+                int min_exp_atual = this.nivel*100;
+            }
+        }
+    }
 
 }

@@ -164,7 +164,7 @@ public class Mapa {
     public List<Entidade> alvosAtingidos(Entidade atacante) {
         List<Entidade> alvos = new ArrayList<>();
         for (Entidade e : lista_criaturas_no_mapa)
-            if (e != atacante && mapa_ataque[e.posicao[0]][e.posicao[1]] == 7) alvos.add(e);
+            if (e != atacante && mapa_ataque[e.posicao[0]][e.posicao[1]] == 1) alvos.add(e);
         return alvos;
     }
     public int[] sortearPosicaoValida(){
