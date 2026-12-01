@@ -8,7 +8,7 @@ import Mapas.Mapa;
 
 import java.util.ArrayList;
 
-public class InimigosDummys extends NPCs {
+public class InimigosDummys extends Inimigo {
 
     ArrayList<Player> players = new ArrayList<>();
 

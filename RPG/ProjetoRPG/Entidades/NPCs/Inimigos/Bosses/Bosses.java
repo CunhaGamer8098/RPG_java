@@ -9,8 +9,7 @@ import Mapas.Mapa;
 
 import java.util.ArrayList;
 
-public class Bosses
-        extends NPCs {
+public class Bosses extends Inimigo {
 
     ArrayList<Player> players = new ArrayList<>();
 

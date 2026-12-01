@@ -8,8 +8,27 @@ public class Autonomia {
             inimigo.getPosicao(),
             jogador.getPosicao()
         );
-        if ( distancia<=inimigo.getAlacenceAtaque()) {
-            inimigo.atacar
+        if ( distancia<=2) {
+            int ataque = random.nextInt(2);
+            switch(ataque){
+                case 0:
+                    inimigo.atacarDireitaLeve(mapa, mapa.calcularDirecao(jogador, inimigo));
+                    break;
+                case 1:
+                    inimigo.atacarDireitaPesado(mapa, mapa.calcularDirecao(jogador, inimigo));
+                    break;
+            }
         }
+        else {
+            inimigo.perseguir(jogador, mapa);
+        }
+    }
+    public int calcularDistancia(Entidade atacante, Entidade vitima){
+         // Em funcão do eixo X
+        int distanciaX = atacante.getPosicao[0] - vitima.getPosicao[0];
+        // Em função do eixo Y
+        int distanciaY = atacante.getPosicao[1] - vitima.getPosicao[1];
+        int distanciaMedia = (distanciaX+distanciaY)/2;
+        return distanciaMedia;
     }
 }

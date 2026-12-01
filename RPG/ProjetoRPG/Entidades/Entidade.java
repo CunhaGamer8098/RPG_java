@@ -58,6 +58,7 @@ public abstract class Entidade {
     }
     public int gasto(Arma arma){
         int gasto_total = arma.destreza + arma.forca + arma.defesa;
+        return gasto_total;
     }
     public void atacarArmaDireitaLeve(Mapa mapa, Direcao dir){
         int[][] matriz = this.equipado.armaDir.ataque_leve();
