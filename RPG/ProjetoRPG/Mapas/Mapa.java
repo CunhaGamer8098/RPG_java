@@ -22,7 +22,7 @@ import java.util.Random;
 public class Mapa {
     // Mapas serão criados a partir de uma matriz a qual é definida por zeros e 
     // Variável que categoriza o que está na posição do mapa, sendo esse alterado pelo turno
-    List<Entidade> lista_criaturas_no_mapa;
+    public List<Entidade> lista_criaturas_no_mapa;
     int[][] mapa_antigo;
     int[][] mapa_atual;
     int[][] mapa_ataque;
@@ -53,6 +53,10 @@ public class Mapa {
                     System.out.print("[bd]");
                 } else if (mapa_atual[i][j] == 2) {
                     System.out.print("-P1-");
+                } else if (mapa_atual[i][j] == 4) {
+                    System.out.print("-IN-");
+                }else if (mapa_atual[i][j] == 4) {
+                    System.out.print("-IT-");
                 }
                 else {
                     System.out.print("||||");
@@ -72,7 +76,7 @@ public class Mapa {
         while (mapa_base[y][x] == 1){
 
             // tenta valores brancos da esquerda e direita
-            if (pessoa.posicao[0]+1<10){
+            if (pessoa.posicao[0]+1<20){
                 pessoa.posicao[0] = pessoa.posicao[0] + 1;
                 y = pessoa.posicao[0];
             }
@@ -82,7 +86,7 @@ public class Mapa {
             }
 
             // tenta valores brancos de cima e baixo
-            if (pessoa.posicao[1]+1<10){
+            if (pessoa.posicao[1]+1<20){
                 pessoa.posicao[1] = pessoa.posicao[1] + 1;
                 x = pessoa.posicao[1];
             }
@@ -136,14 +140,19 @@ public class Mapa {
         int[] posicao = entidade.getPosicao();
 
         if (!posicaoValida(posicao[0], posicao[1])) {
-            throw new IllegalArgumentException("Posição inválida para a entidade.");
+            System.out.println("Posição inválida para a entidade.");
         }
-
         entidade.setPosicao(posicao[0],posicao[1]);
 
         if (!lista_criaturas_no_mapa.contains(entidade)) {
             lista_criaturas_no_mapa.add(entidade);
         }
+    }
+    public void posicionarCriaturas (){
+        for (Entidade e: this.lista_criaturas_no_mapa){
+            posicionarEntidade(e, this.mapa_antigo);
+        }
+        desenhar_mapa();
     }
     public void posicionarAtaque(Entidade atacante, int[][] padrao, Direcao dir) {
         mapa_ataque = new int[mapa_atual.length][mapa_atual[0].length];   // clears the previous attack
@@ -179,9 +188,9 @@ public class Mapa {
     }
     public Direcao calcularDirecao (Entidade vitima, Entidade atacante){
         // Em funcão do eixo X
-        int distanciaX = atacante.getPosicao[0] - vitima.getPosicao[0];
+        int distanciaX = atacante.getPosicao()[0] - vitima.getPosicao()[0];
         // Em função do eixo Y
-        int distanciaY = atacante.getPosicao[1] - vitima.getPosicao[1];
+        int distanciaY = atacante.getPosicao()[1] - vitima.getPosicao()[1];
         if (distanciaX > 0 && distanciaY == 0){
             return Direcao.CIMA;
         }

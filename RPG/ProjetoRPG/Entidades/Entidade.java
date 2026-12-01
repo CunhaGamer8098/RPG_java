@@ -4,6 +4,7 @@ import Entidades.Player.Classes.Classes;
 import Entidades.Player.Estado;
 import Itens.Armas.Armas;
 import Itens.Armas.ArmasListas;
+import Itens.Armas.Magias.Magias;
 import Itens.Equipados;
 import Itens.Equipamentos.Equipamentos;
 import Itens.Equipamentos.ListasEquipamentos;
@@ -56,54 +57,87 @@ public abstract class Entidade {
             setPosicao(linha, coluna);
         }
     }
-    public int gasto(Arma arma){
+    public int gasto(Armas arma){
         int gasto_total = arma.destreza + arma.forca + arma.defesa;
         return gasto_total;
     }
     public void atacarArmaDireitaLeve(Mapa mapa, Direcao dir){
-        int[][] matriz = this.equipado.armaDir.ataque_leve();
-        mapa.posicionarAtaque(this, matriz, dir);
-        this.stamina_atual = this.stamina_atual - gasto(this.equipado.armaDir);
+        if (this.equipado.arma_atual_dir == null){
+            System.out.println("sem ataque definido");
+        }
+        else{
+            int[][] matriz = this.equipado.arma_atual_dir.ataque_leve();
+            mapa.posicionarAtaque(this, matriz, dir);
+            this.stamina_atual = this.stamina_atual - gasto(this.equipado.arma_atual_dir);
+        }
     }
     public void atacarArmaDireitaPesado(Mapa mapa, Direcao dir){
-        int[][] matriz = this.equipado.armaDir.ataque_pesado();
-        mapa.posicionarAtaque(this, matriz, dir);
-        this.stamina_atual = this.stamina_atual - 2*gasto(this.equipado.armaDir);
+        if (this.equipado.arma_atual_dir == null){
+            System.out.println("sem ataque definido");
+        }
+        else{
+            int[][] matriz = this.equipado.arma_atual_dir.ataque_pesado();
+            mapa.posicionarAtaque(this, matriz, dir);
+            this.stamina_atual = this.stamina_atual - 2*gasto(this.equipado.arma_atual_dir);
+        }
     }
     public void atacarArmaEsquerdaLeve(Mapa mapa, Direcao dir){
-        int[][] matriz = this.equipado.armaEsq.ataque_leve();
-        mapa.posicionarAtaque(this, matriz, dir);
-        this.stamina_atual = this.stamina_atual - gasto(this.equipado.armaEsq);
+        if (this.equipado.arma_atual_esq == null){
+            System.out.println("sem ataque definido");
+        }
+        else{
+            int[][] matriz = this.equipado.arma_atual_esq.ataque_leve();
+            mapa.posicionarAtaque(this, matriz, dir);
+            this.stamina_atual = this.stamina_atual - gasto(this.equipado.arma_atual_esq);
+
+        }
     }
     public void atacarArmaEsquerdaPesado(Mapa mapa, Direcao dir){
-        int[][] matriz = this.equipado.armaDir.ataque_pesado();
-        mapa.posicionarAtaque(this, matriz, dir);
-        this.stamina_atual = this.stamina_atual - 2*gasto(this.equipado.armaEsq);
+        if (this.equipado.arma_atual_esq == null){
+            System.out.println("sem ataque definido");
+        }
+        else{
+            int[][] matriz = this.equipado.arma_atual_esq.ataque_pesado();
+            mapa.posicionarAtaque(this, matriz, dir);
+            this.stamina_atual = this.stamina_atual - 2*gasto(this.equipado.arma_atual_esq);
+        }
     }
-    public void receberDanoFisico(Arma arma_usada, Entidade atacante){
-        int dano_real = arma_usada.dano*atacante.
-        int media_defesa_armadura = (this.equipado.capacete_atual.def_fis + 
-        this.equipado.peitoral_atual.def_fis + 
-        this.equipado.luvas_atual.def_fis + 
-        this.equipado.calcas_atual.def_fis + 
-        this.equipado.botas_atual.def_fis +)/5;
+    public abstract int getMultiplicadorFisico();
+    public abstract int getMultiplicadorMagico();
 
-        int defesa_real = media_defesa_armadura + 
-        this.equipado.arma_atual_dir.defesa + 
-        this.equipado.arma_atual_esq.defesa; 
-        
+    public void receberDanoFisico(Armas arma_usada, Entidade atacante){   // era "Arma"
+        int dano_real = arma_usada.getDano() * atacante.getMultiplicadorFisico();
+        int defesa_real = calcularDefesaFisica();
+        if (dano_real <= defesa_real){
+            System.out.println("Nenhum dano foi causado");
+        }
+        else{
+            this.vida_atual = this.vida_atual + defesa_real - dano_real;
+        }
     }
-    public void receberDanoMagico(Magia magia_usada, Entidade atacante){
-        int dano_real = magia_usada.dano + atacante.
-        int media_defesa_armadura = (this.equipado.capacete_atual.def_mag + 
-        this.equipado.peitoral_atual.def_mag + 
-        this.equipado.luvas_atual.def_mag + 
-        this.equipado.calcas_atual.def_mag + 
-        this.equipado.botas_atual.def_mag +)/5;
+    public int calcularDefesaFisica(){
+        return (this.equipado.capacete_atual.def_fis +
+                this.equipado.peitoral_atual.def_fis +
+                this.equipado.luvas_atual.def_fis +
+                this.equipado.calcas_atual.def_fis +
+                this.equipado.botas_atual.def_fis) / 5;
+    }
+    public int calcularDefesaMagica(){
+        return (this.equipado.capacete_atual.def_mag +
+                this.equipado.peitoral_atual.def_mag +
+                this.equipado.luvas_atual.def_mag +
+                this.equipado.calcas_atual.def_mag +
+                this.equipado.botas_atual.def_mag) / 5;
+    }
 
-        int defesa_real = media_defesa_armadura + 
-        this.equipado.arma_atual_dir.defesa + 
-        this.equipado.arma_atual_esq.defesa; 
-        
+    public void receberDanoMagico(Magias magia_usada, Entidade atacante){  // era "Magia"
+        int dano_real = magia_usada.getDano() * atacante.getMultiplicadorMagico();  // era "+"
+        int defesa_real = calcularDefesaMagica();
+        if (dano_real <= defesa_real){
+            System.out.println("Nenhum dano foi causado");
+        }
+        else{
+            this.vida_atual = this.vida_atual + defesa_real - dano_real;
+        }
     }
 }

@@ -9,7 +9,7 @@ public abstract class Personagem extends Entidade {
     // Variáveis coringas de personagens, que variam de acordo com a classe e status
 
     public String nome;
-    protected int expericencia;
+    protected int experiencia;
     protected Classes classe_personagem;
 
 
@@ -20,7 +20,7 @@ public abstract class Personagem extends Entidade {
 
         // Variáveis Comuns aos Personagens
         this.estado_atual = Estado.VIVO;
-        this.expericencia = 0;
+        this.experiencia = 0;
     }
     @Override
     public int getCodigoMapa() {

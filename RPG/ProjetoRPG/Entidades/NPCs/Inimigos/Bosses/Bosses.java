@@ -1,6 +1,7 @@
 package Entidades.NPCs.Inimigos.Bosses;
 
 import Entidades.NPCs.Inimigos.Bosses.Lista_Bosses;
+import Entidades.NPCs.Inimigos.Inimigo;
 import Entidades.NPCs.NPCs;
 import Entidades.Player.Classes.Player;
 import Entidades.Player.Estado;
@@ -60,6 +61,11 @@ public class Bosses extends Inimigo {
     public int getCodigoMapa() {
         return 4;
     }
+    @Override
+    public int getMultiplicadorFisico() { return this.dano_fisico; }
+
+    @Override
+    public int getMultiplicadorMagico() { return this.dano_magico; }
 
 }
 

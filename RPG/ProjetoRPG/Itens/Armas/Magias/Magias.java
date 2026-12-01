@@ -7,7 +7,7 @@ public class Magias {
     int inteligencia;
     int fe;
     int alcance;
-    int dano;
+    public int dano;
     int defesa;
     int modelo_magia;
     int id_coisa;
@@ -24,4 +24,7 @@ public class Magias {
 
     }
 
+    public int getDano() {
+        return this.dano;
+    }
 }

@@ -2,15 +2,15 @@ package Itens.Armas;
 
 public class Armas {
     String nome;
-    int  forca;
-    int destreza;
+    public int  forca;
+    public int destreza;
     int inteligencia;
     int fe;
     // Range, de blocos no mapa;
     int alcance;
     //(Dano, defesa)Estipulados
-    int dano;
-    int defesa;
+    public int dano;
+    public int defesa;
     // modelo ataque
     ModeloAtaque modelo_ataque;
     String[] matriz_ataque_leve;
@@ -42,4 +42,7 @@ public class Armas {
         return this.modelo_ataque.getPesada();
     }
 
+    public int getDano() {
+        return this.dano;
+    }
 }

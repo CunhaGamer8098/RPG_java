@@ -1,6 +1,6 @@
 package Entidades.Player.Classes;
 
-public enum Classes {
+public enum Atributo {
      // Atributos de Utilidade
     VIGOR,
     MENTE,

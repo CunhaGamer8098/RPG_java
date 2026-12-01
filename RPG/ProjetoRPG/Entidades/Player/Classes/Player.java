@@ -5,8 +5,10 @@ import Itens.Equipados;
 import Itens.Equipamentos.ListasEquipamentos;
 
 import java.util.ArrayList;
+import java.util.Scanner;
 
 public class Player extends Personagem {
+    Scanner scanner = new Scanner(System.in);
     // Atributos de Utilidade
     protected int vigor;
     protected int mente;
@@ -59,6 +61,7 @@ public class Player extends Personagem {
         this.luvas = classe.kit.luvas;
         this.calcas = classe.kit.calcas;
         this.botas = classe.kit.botas;
+        this.experiencia = 0;
     }
 
     // TESTE DE FUNCIONAMENTO CÓDIGO VIA IA
@@ -69,7 +72,7 @@ public class Player extends Personagem {
         System.out.println("Nome: " + this.nome);
         System.out.println("Classe: " + (this.classe_personagem != null ? this.classe_personagem : "Nenhuma"));
         System.out.println("Nível: " + this.nivel);
-        System.out.println("Experiência: " + this.expericencia);
+        System.out.println("Experiência: " + this.experiencia);
         // Tratamento para o estado atual (caso seja um objeto ou enum)
         System.out.println("Estado Atual: " + (this.estado_atual != null ? this.estado_atual : "Normal"));
         // Tratamento para o array de posição [x, y]
@@ -106,10 +109,10 @@ public class Player extends Personagem {
         int min_exp_atual = this.nivel*100;
         String selecao;
         if (this.experiencia>=min_exp_atual){
-            for (this.experiencia>=min_exp_atual){
+            while (this.experiencia>=min_exp_atual){
                 this.nivel = this.nivel+1;
-                System.out.println("Selecione onde o ponto será colocado.")
-                selacao = scanner.nextLine.trim().toUpperCase();
+                System.out.println("Selecione onde o ponto será colocado.");
+                selecao = scanner.nextLine().trim().toUpperCase();
             try {
                 // Converte para maiúsculo para evitar erro se o usuário digitar em minúsculo
                 Atributo atributoEscolhido = Atributo.valueOf(selecao.trim().toUpperCase());
@@ -145,9 +148,14 @@ public class Player extends Personagem {
                 System.out.println("Atributo inválido selecionado.");
             }
 
-                int min_exp_atual = this.nivel*100;
+                min_exp_atual = this.nivel*100;
             }
         }
     }
+    @Override
+    public int getMultiplicadorFisico() { return this.forca + this.destreza; }
+
+    @Override
+    public int getMultiplicadorMagico() { return this.inteligencia + this.fe; }
 
 }

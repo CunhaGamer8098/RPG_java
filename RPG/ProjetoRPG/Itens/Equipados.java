@@ -8,13 +8,13 @@ public class Equipados {
     //Variável de durabilidade,
     //protected int durabilidade;
     //armas e armaduras equipados
-    protected Armas arma_atual_dir;
-    protected Armas arma_atual_esq;
-    protected Equipamentos capacete_atual;
-    protected Equipamentos peitoral_atual;
-    protected Equipamentos luvas_atual;
-    protected Equipamentos calcas_atual;
-    protected Equipamentos botas_atual;
+    public Armas arma_atual_dir;
+    public Armas arma_atual_esq;
+    public Equipamentos capacete_atual;
+    public Equipamentos peitoral_atual;
+    public Equipamentos luvas_atual;
+    public Equipamentos calcas_atual;
+    public Equipamentos botas_atual;
     protected int[] posicao;
 
     public Equipados(Armas arma_atual_dir, Armas arma_atual_esq, Equipamentos capacete_atual, Equipamentos peitoral_atual, Equipamentos luvas_atual, Equipamentos calcas_atual, Equipamentos botas_atual){

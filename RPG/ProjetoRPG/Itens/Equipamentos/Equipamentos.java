@@ -8,8 +8,8 @@ public class Equipamentos {
     int inteligencia;
     int fe;
     // atributos de defesa
-    int def_fis;
-    int def_mag;
+    public int def_fis;
+    public int def_mag;
     int tipo_equipamento;
 
     int id_coisa;

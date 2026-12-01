@@ -1,4 +1,14 @@
-public class Autonomia {
+package Entidades.NPCs.Inimigos;
+
+import Entidades.NPCs.NPCs;
+import Entidades.Player.Classes.Player;
+import Mapas.Direcao;
+import Mapas.Mapa;
+import Entidades.Entidade;
+import java.util.Random;
+
+public abstract class Autonomia extends Inimigo{
+    Random random = new Random();
     public void decidirAcao(Inimigo inimigo, Mapa mapa){
         Player jogador = mapa.getPlayer();
         if (jogador == null){
@@ -12,10 +22,10 @@ public class Autonomia {
             int ataque = random.nextInt(2);
             switch(ataque){
                 case 0:
-                    inimigo.atacarDireitaLeve(mapa, mapa.calcularDirecao(jogador, inimigo));
+                    inimigo.ataqueDireitaLeve(inimigo, mapa, mapa.calcularDirecao(jogador, inimigo));
                     break;
                 case 1:
-                    inimigo.atacarDireitaPesado(mapa, mapa.calcularDirecao(jogador, inimigo));
+                    inimigo.ataqueDireitaPesado(inimigo, mapa, mapa.calcularDirecao(jogador, inimigo));
                     break;
             }
         }
@@ -23,11 +33,11 @@ public class Autonomia {
             inimigo.perseguir(jogador, mapa);
         }
     }
-    public int calcularDistancia(Entidade atacante, Entidade vitima){
+    public int calcularDistancia(int[] atacante, int[] vitima){
          // Em funcão do eixo X
-        int distanciaX = atacante.getPosicao[0] - vitima.getPosicao[0];
+        int distanciaX = atacante[0] - vitima[0];
         // Em função do eixo Y
-        int distanciaY = atacante.getPosicao[1] - vitima.getPosicao[1];
+        int distanciaY = atacante[1] - vitima[1];
         int distanciaMedia = (distanciaX+distanciaY)/2;
         return distanciaMedia;
     }

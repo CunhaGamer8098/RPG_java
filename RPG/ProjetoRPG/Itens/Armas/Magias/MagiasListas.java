@@ -1,5 +1,7 @@
 package Itens.Armas.Magias;
 
+import Entidades.NPCs.Inimigos.TipoMagias;
+
 import java.util.concurrent.atomic.AtomicReferenceArray;
 
 // gastos de 1 até 10

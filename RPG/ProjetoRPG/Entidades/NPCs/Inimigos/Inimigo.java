@@ -1,24 +1,34 @@
 package Entidades.NPCs.Inimigos;
 
-public class Inimigo extends NPCs{
-    public int[] getPosicao(){
-        return this.posicao;
-    }
+import Entidades.NPCs.NPCs;
+import Mapas.Direcao;
+import Mapas.Mapa;
+import Entidades.Entidade;
+
+public abstract class Inimigo extends NPCs {
+
     public void perseguir(Entidade jogador, Mapa mapa){
         Direcao movimento = mapa.calcularDirecao(jogador, this);
         switch (movimento){
             case Direcao.CIMA:
-                this.subir();
+                this.subir(mapa);
                 break;
             case Direcao.BAIXO:
-                this.descer();
+                this.descer(mapa);
                 break;
             case Direcao.ESQUERDA:
-                this.esquerda();
+                this.esquerda(mapa);
                 break;
             case Direcao.DIREITA:
-                this.direita();
+                this.direita(mapa);
                 break;
         }
+    }
+
+    public void ataqueDireitaLeve(Entidade entidade, Mapa mapa, Direcao direcao){
+        entidade.atacarArmaDireitaLeve(mapa, direcao);
+    }
+    public void ataqueDireitaPesado(Entidade entidade, Mapa mapa, Direcao direcao){
+        entidade.atacarArmaDireitaPesado(mapa, direcao);
     }
 }
