@@ -65,6 +65,7 @@ public class Player extends Personagem {
     }
 
     // TESTE DE FUNCIONAMENTO CÓDIGO VIA IA
+    @Override
     public void printarDados() {
         System.out.println("========================================");
         System.out.println("          DADOS DO PERSONAGEM           ");
@@ -157,5 +158,6 @@ public class Player extends Personagem {
 
     @Override
     public int getMultiplicadorMagico() { return this.inteligencia + this.fe; }
+
 
 }

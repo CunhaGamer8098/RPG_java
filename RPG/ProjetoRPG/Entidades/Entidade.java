@@ -62,45 +62,24 @@ public abstract class Entidade {
         return gasto_total;
     }
     public void atacarArmaDireitaLeve(Mapa mapa, Direcao dir){
-        if (this.equipado.arma_atual_dir == null){
-            System.out.println("sem ataque definido");
-        }
-        else{
-            int[][] matriz = this.equipado.arma_atual_dir.ataque_leve();
-            mapa.posicionarAtaque(this, matriz, dir);
-            this.stamina_atual = this.stamina_atual - gasto(this.equipado.arma_atual_dir);
-        }
+        int[][] matriz = this.equipado.arma_atual_dir.ataque_leve();
+        mapa.posicionarAtaque(this, matriz, dir);
+        this.stamina_atual = this.stamina_atual - gasto(this.equipado.arma_atual_dir);
     }
     public void atacarArmaDireitaPesado(Mapa mapa, Direcao dir){
-        if (this.equipado.arma_atual_dir == null){
-            System.out.println("sem ataque definido");
-        }
-        else{
-            int[][] matriz = this.equipado.arma_atual_dir.ataque_pesado();
-            mapa.posicionarAtaque(this, matriz, dir);
-            this.stamina_atual = this.stamina_atual - 2*gasto(this.equipado.arma_atual_dir);
-        }
+        int[][] matriz = this.equipado.arma_atual_dir.ataque_pesado();
+        mapa.posicionarAtaque(this, matriz, dir);
+        this.stamina_atual = this.stamina_atual - 2*gasto(this.equipado.arma_atual_dir);
     }
     public void atacarArmaEsquerdaLeve(Mapa mapa, Direcao dir){
-        if (this.equipado.arma_atual_esq == null){
-            System.out.println("sem ataque definido");
-        }
-        else{
-            int[][] matriz = this.equipado.arma_atual_esq.ataque_leve();
-            mapa.posicionarAtaque(this, matriz, dir);
-            this.stamina_atual = this.stamina_atual - gasto(this.equipado.arma_atual_esq);
-
-        }
+        int[][] matriz = this.equipado.arma_atual_esq.ataque_leve();
+        mapa.posicionarAtaque(this, matriz, dir);
+        this.stamina_atual = this.stamina_atual - gasto(this.equipado.arma_atual_esq);
     }
     public void atacarArmaEsquerdaPesado(Mapa mapa, Direcao dir){
-        if (this.equipado.arma_atual_esq == null){
-            System.out.println("sem ataque definido");
-        }
-        else{
-            int[][] matriz = this.equipado.arma_atual_esq.ataque_pesado();
-            mapa.posicionarAtaque(this, matriz, dir);
-            this.stamina_atual = this.stamina_atual - 2*gasto(this.equipado.arma_atual_esq);
-        }
+        int[][] matriz = this.equipado.arma_atual_esq.ataque_pesado();
+        mapa.posicionarAtaque(this, matriz, dir);
+        this.stamina_atual = this.stamina_atual - 2*gasto(this.equipado.arma_atual_esq);
     }
     public abstract int getMultiplicadorFisico();
     public abstract int getMultiplicadorMagico();
@@ -140,4 +119,5 @@ public abstract class Entidade {
             this.vida_atual = this.vida_atual + defesa_real - dano_real;
         }
     }
+    public abstract void escolherAcao(Mapa mapa);
 }

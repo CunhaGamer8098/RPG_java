@@ -1,11 +1,13 @@
 package Entidades.NPCs.Inimigos.Bosses;
 
+import Entidades.Entidade;
 import Entidades.NPCs.Inimigos.Bosses.Lista_Bosses;
 import Entidades.NPCs.Inimigos.Inimigo;
 import Entidades.NPCs.NPCs;
 import Entidades.Player.Classes.Player;
 import Entidades.Player.Estado;
 import Itens.KitsPredefinidos;
+import Mapas.Direcao;
 import Mapas.Mapa;
 
 import java.util.ArrayList;
@@ -61,11 +63,46 @@ public class Bosses extends Inimigo {
     public int getCodigoMapa() {
         return 4;
     }
+
+    @Override
+    public void escolherAcao() {
+
+    }
+
     @Override
     public int getMultiplicadorFisico() { return this.dano_fisico; }
 
     @Override
     public int getMultiplicadorMagico() { return this.dano_magico; }
+
+    @Override
+    public void escolherAcao(Mapa mapa) {
+
+    }
+    public void perseguir(Entidade jogador, Mapa mapa){
+        Direcao movimento = mapa.calcularDirecao(jogador, this);
+        switch (movimento){
+            case Direcao.CIMA:
+                this.subir(mapa);
+                break;
+            case Direcao.BAIXO:
+                this.descer(mapa);
+                break;
+            case Direcao.ESQUERDA:
+                this.esquerda(mapa);
+                break;
+            case Direcao.DIREITA:
+                this.direita(mapa);
+                break;
+        }
+    }
+
+    public void ataqueDireitaLeve(Entidade entidade, Mapa mapa, Direcao direcao){
+        entidade.atacarArmaDireitaLeve(mapa, direcao);
+    }
+    public void ataqueDireitaPesado(Entidade entidade, Mapa mapa, Direcao direcao){
+        entidade.atacarArmaDireitaPesado(mapa, direcao);
+    }
 
 }
 

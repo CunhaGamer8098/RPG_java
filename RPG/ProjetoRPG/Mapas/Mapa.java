@@ -20,7 +20,7 @@ import java.util.List;
 import java.util.Random;
 
 public class Mapa {
-    // Mapas serão criados a partir de uma matriz a qual é definida por zeros e 
+    // Mapas serão criados a partir de uma matriz a qual é definida por zeros e
     // Variável que categoriza o que está na posição do mapa, sendo esse alterado pelo turno
     public List<Entidade> lista_criaturas_no_mapa;
     int[][] mapa_antigo;
@@ -104,7 +104,7 @@ public class Mapa {
     public void resetarMapa(){
         for (int i = 0; this.mapa_antigo.length > i; i++){
             this.mapa_atual[i] = this.mapa_antigo[i].clone();
-            
+
         }
     }
 //    public boolean posicaoValida(int linha, int coluna) {
@@ -231,7 +231,7 @@ public class Mapa {
         else if(distanciaX < 0 && distanciaY == 0){
             return Direcao.BAIXO;
         }
-        
+
         else if(distanciaX == 0 && distanciaY > 0){
             return Direcao.DIREITA;
         }

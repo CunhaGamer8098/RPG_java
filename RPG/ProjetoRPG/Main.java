@@ -1,3 +1,4 @@
+import Entidades.Entidade;
 import Entidades.NPCs.Inimigos.Dummys.InimigosDummys;
 import Entidades.NPCs.Inimigos.Dummys.Lista_Inimigos;
 import Entidades.Player.Classes.Player;
@@ -7,6 +8,8 @@ import Mapas.Direcao;
 import Mapas.Mapa;
 import Mapas.TiposDeMapa;
 
+import java.sql.SQLOutput;
+
 
 public class Main {
     public static void main(String[] args){
@@ -15,17 +18,22 @@ public class Main {
         kenan.printarDados();
         Mapa cenario1 = new Mapa(TiposDeMapa.JARDIM_REAL);
         InimigosDummys inimigo1 = new InimigosDummys(Lista_Inimigos.NOX_NIGHTMAIDEN,cenario1);
-        //InimigosDummys inimigo2 = new InimigosDummys(Lista_Inimigos.ALBINAURIC,cenario1);
-        //InimigosDummys inimigo3 = new InimigosDummys(Lista_Inimigos.BEAST_SKELETON,cenario1);
-        //InimigosDummys inimigo4 = new InimigosDummys(Lista_Inimigos.CRAB,cenario1);
-        //InimigosDummys inimigo5 = new InimigosDummys(Lista_Inimigos.CURSEBLADE,cenario1);
-        System.out.println(cenario1.lista_criaturas_no_mapa);
+        InimigosDummys inimigo2 = new InimigosDummys(Lista_Inimigos.ALBINAURIC,cenario1);
+        InimigosDummys inimigo3 = new InimigosDummys(Lista_Inimigos.BEAST_SKELETON,cenario1);
+        InimigosDummys inimigo4 = new InimigosDummys(Lista_Inimigos.CRAB,cenario1);
+        InimigosDummys inimigo5 = new InimigosDummys(Lista_Inimigos.CURSEBLADE,cenario1);
+
+        cenario1.posicionar(kenan);
+        cenario1.posicionar(inimigo1);
+        cenario1.posicionar(inimigo2);
+        cenario1.posicionar(inimigo3);
+        cenario1.posicionar(inimigo4);
+        cenario1.posicionar(inimigo5);
 
 
-        cenario1.posicionarCriaturas();
-        kenan.direita(cenario1);
-        cenario1.posicionarCriaturas();
-        //kenan.atacarArmaEsquerdaLeve(cenario1, Direcao.BAIXO);
+        Turnos jogo = new Turnos(cenario1);
+        jogo.jogar();
+        //kenan.atacarArmaDireitaLeve(cenario1, Direcao.BAIXO);
     }
 
 }

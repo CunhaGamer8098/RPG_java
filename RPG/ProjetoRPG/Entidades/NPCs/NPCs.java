@@ -10,4 +10,5 @@ import Entidades.Entidade;
 public abstract class NPCs extends Entidade {
     @Override
     public abstract int getCodigoMapa();
+    public abstract void escolherAcao();
 }

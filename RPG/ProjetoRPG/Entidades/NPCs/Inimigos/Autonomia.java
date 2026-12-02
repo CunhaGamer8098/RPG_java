@@ -9,7 +9,9 @@ import java.util.Random;
 
 public abstract class Autonomia extends Inimigo{
     Random random = new Random();
-    public void decidirAcao(Inimigo inimigo, Mapa mapa){
+
+
+    public void escolherAcao(Inimigo inimigo, Mapa mapa){
         Player jogador = mapa.getPlayer();
         if (jogador == null){
             return;
@@ -38,7 +40,6 @@ public abstract class Autonomia extends Inimigo{
         int distanciaX = atacante[0] - vitima[0];
         // Em função do eixo Y
         int distanciaY = atacante[1] - vitima[1];
-        int distanciaMedia = (distanciaX+distanciaY)/2;
-        return distanciaMedia;
+        return (distanciaX+distanciaY)/2;
     }
 }
