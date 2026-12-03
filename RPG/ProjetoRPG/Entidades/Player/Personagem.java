@@ -1,7 +1,6 @@
 package Entidades.Player;
 
 import Entidades.Entidade;
-import Itens.Equipados;
 import Entidades.Player.Classes.Classes;
 import Mapas.Direcao;
 import Mapas.Mapa;
@@ -12,7 +11,6 @@ public abstract class Personagem extends Entidade {
     Scanner scanner = new Scanner(System.in);
     // Variáveis coringas de personagens, que variam de acordo com a classe e status
 
-    public String nome;
     protected int experiencia;
     protected Classes classe_personagem;
 

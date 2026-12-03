@@ -23,7 +23,7 @@ public abstract class Entidade {
     protected int stamina_atual;
     protected int mana_max;
     protected int mana_atual;
-    Equipados equipado;
+    protected Equipados equipados;
 
     public abstract int getCodigoMapa();
 
@@ -34,19 +34,19 @@ public abstract class Entidade {
         this.posicao = new int[]{linha, coluna};
     }
     public void subir(Mapa mapa) {
-        mover(mapa, 0, -1);
+        mover(mapa, -1, 0);
     }
 
     public void descer(Mapa mapa) {
-        mover(mapa, 0, 1);
-    }
-
-    public void direita(Mapa mapa) {
         mover(mapa, 1, 0);
     }
 
+    public void direita(Mapa mapa) {
+        mover(mapa, 0, 1);
+    }
+
     public void esquerda(Mapa mapa) {
-        mover(mapa, -1, 0);
+        mover(mapa, 0, -1);
     }
     private void mover(Mapa mapa, int deltaLinha, int deltaColuna) {
 
@@ -62,24 +62,44 @@ public abstract class Entidade {
         return gasto_total;
     }
     public void atacarArmaDireitaLeve(Mapa mapa, Direcao dir){
-        int[][] matriz = this.equipado.arma_atual_dir.ataque_leve();
-        mapa.posicionarAtaque(this, matriz, dir);
-        this.stamina_atual = this.stamina_atual - gasto(this.equipado.arma_atual_dir);
+        if (equipados == null || equipados.arma_atual_dir == null) {
+            System.out.println("Nenhuma arma equipada na mão direita!");
+        }
+        else {
+            int[][] matriz = this.equipados.arma_atual_dir.ataque_leve();
+            mapa.posicionarAtaque(this, matriz, dir);
+            this.stamina_atual = this.stamina_atual - gasto(this.equipados.arma_atual_dir);
+        }
     }
     public void atacarArmaDireitaPesado(Mapa mapa, Direcao dir){
-        int[][] matriz = this.equipado.arma_atual_dir.ataque_pesado();
-        mapa.posicionarAtaque(this, matriz, dir);
-        this.stamina_atual = this.stamina_atual - 2*gasto(this.equipado.arma_atual_dir);
+        if (equipados == null || equipados.arma_atual_dir == null) {
+            System.out.println("Nenhuma arma equipada na mão direita!");
+        }
+        else {
+            int[][] matriz = this.equipados.arma_atual_dir.ataque_pesado();
+            mapa.posicionarAtaque(this, matriz, dir);
+            this.stamina_atual = this.stamina_atual - 2*gasto(this.equipados.arma_atual_dir);
+        }
     }
     public void atacarArmaEsquerdaLeve(Mapa mapa, Direcao dir){
-        int[][] matriz = this.equipado.arma_atual_esq.ataque_leve();
-        mapa.posicionarAtaque(this, matriz, dir);
-        this.stamina_atual = this.stamina_atual - gasto(this.equipado.arma_atual_esq);
+        if (equipados == null || equipados.arma_atual_esq == null) {
+            System.out.println("Nenhuma arma equipada na mão esquerda!");
+        }
+        else{
+            int[][] matriz = this.equipados.arma_atual_esq.ataque_leve();
+            mapa.posicionarAtaque(this, matriz, dir);
+            this.stamina_atual = this.stamina_atual - gasto(this.equipados.arma_atual_esq);
+        }
     }
     public void atacarArmaEsquerdaPesado(Mapa mapa, Direcao dir){
-        int[][] matriz = this.equipado.arma_atual_esq.ataque_pesado();
-        mapa.posicionarAtaque(this, matriz, dir);
-        this.stamina_atual = this.stamina_atual - 2*gasto(this.equipado.arma_atual_esq);
+        if (equipados == null || equipados.arma_atual_esq == null) {
+            System.out.println("Nenhuma arma equipada na mão esquerda!");
+        }
+        else{
+            int[][] matriz = this.equipados.arma_atual_esq.ataque_pesado();
+            mapa.posicionarAtaque(this, matriz, dir);
+            this.stamina_atual = this.stamina_atual - 2*gasto(this.equipados.arma_atual_esq);
+        }
     }
     public abstract int getMultiplicadorFisico();
     public abstract int getMultiplicadorMagico();
@@ -95,18 +115,18 @@ public abstract class Entidade {
         }
     }
     public int calcularDefesaFisica(){
-        return (this.equipado.capacete_atual.def_fis +
-                this.equipado.peitoral_atual.def_fis +
-                this.equipado.luvas_atual.def_fis +
-                this.equipado.calcas_atual.def_fis +
-                this.equipado.botas_atual.def_fis) / 5;
+        return (this.equipados.capacete_atual.def_fis +
+                this.equipados.peitoral_atual.def_fis +
+                this.equipados.luvas_atual.def_fis +
+                this.equipados.calcas_atual.def_fis +
+                this.equipados.botas_atual.def_fis) / 5;
     }
     public int calcularDefesaMagica(){
-        return (this.equipado.capacete_atual.def_mag +
-                this.equipado.peitoral_atual.def_mag +
-                this.equipado.luvas_atual.def_mag +
-                this.equipado.calcas_atual.def_mag +
-                this.equipado.botas_atual.def_mag) / 5;
+        return (this.equipados.capacete_atual.def_mag +
+                this.equipados.peitoral_atual.def_mag +
+                this.equipados.luvas_atual.def_mag +
+                this.equipados.calcas_atual.def_mag +
+                this.equipados.botas_atual.def_mag) / 5;
     }
 
     public void receberDanoMagico(Magias magia_usada, Entidade atacante){  // era "Magia"

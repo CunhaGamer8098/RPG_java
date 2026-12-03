@@ -77,7 +77,6 @@ public class InimigosDummys extends Inimigo {
     @Override
     public int getMultiplicadorMagico() { return this.dano_magico; }
 
-    @Override
     public void escolherAcao(Mapa mapa) {
 
     }

@@ -8,7 +8,7 @@ public final class PadraoAtaque {
             m[i] = new int[linhas[i].length()];
             for (int j = 0; j < m[i].length; j++) {
                 char ch = linhas[i].charAt(j);
-                m[i][j] = ch == 'X' ? 1 : ch == 'A' ? 2 : 0;
+                m[i][j] = ch == 'X' ? 9 : ch == 'A' ? 2 : 0;
             }
         }
         return m;

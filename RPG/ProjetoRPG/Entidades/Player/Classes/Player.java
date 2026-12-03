@@ -22,7 +22,6 @@ public class Player extends Personagem {
     protected int arcano;
 
     //Itens e Inventário
-    protected Equipados equipados;
     //protected Inventario inventario;
 
 
@@ -158,6 +157,7 @@ public class Player extends Personagem {
 
     @Override
     public int getMultiplicadorMagico() { return this.inteligencia + this.fe; }
+
 
 
 }

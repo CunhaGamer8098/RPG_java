@@ -107,34 +107,6 @@ public class Mapa {
 
         }
     }
-//    public boolean posicaoValida(int linha, int coluna) {
-//
-//        // Verifica os limites do mapa
-//        if (linha < 0 || linha >= mapa_atual.length) {
-//            return false;
-//        }
-//
-//        if (coluna < 0 || coluna >= mapa_atual[linha].length) {
-//            return false;
-//        }
-//
-//        // Verifica se o terreno está bloqueado
-//        if (mapa_atual[linha][coluna] == 1) {
-//            return false;
-//        }
-//
-//        // Verifica se existe outra entidade na posição
-//        for (Entidade entidade : lista_criaturas_no_mapa) {
-//
-//            int[] posicao = entidade.getPosicao();
-//
-//            if (posicao[0] == linha && posicao[1] == coluna) {
-//                return false;
-//            }
-//        }
-//
-//        return true;
-//    }
     public void posicionar(Entidade entidade) {
         // 1) sempre entra na lista
         if (!lista_criaturas_no_mapa.contains(entidade)) {
@@ -199,6 +171,26 @@ public class Mapa {
                 int col = atacante.posicao[1] + (j - c);   // [1] = column
                 if (dentro(l, col) && mapa_antigo[l][col] != 1) mapa_ataque[l][col] = 7;
             }
+        alvosAtingidos(atacante);
+        desenhar_mapa_ataque();
+    }
+    public void desenhar_mapa_ataque(){
+        for (int i = 0; this.mapa_ataque.length > i; i++){
+            for (int j  = 0; this.mapa_ataque[i].length > j; j++){
+                if (mapa_ataque[i][j] == 7) {
+                    System.out.print("/xx/"); continue;
+                }
+                if (mapa_ataque[i][j] == 0){
+                    System.out.print("____");
+                } else if (mapa_ataque[i][j] == 9) {
+                    System.out.print("XXXX");
+                }
+                else {
+                    System.out.print("||||");
+                }
+            }
+            System.out.println();
+        }
     }
 
     private boolean dentro(int l, int c) {
@@ -207,7 +199,7 @@ public class Mapa {
     public List<Entidade> alvosAtingidos(Entidade atacante) {
         List<Entidade> alvos = new ArrayList<>();
         for (Entidade e : lista_criaturas_no_mapa)
-            if (e != atacante && mapa_ataque[e.posicao[0]][e.posicao[1]] == 1) alvos.add(e);
+            if (e != atacante && mapa_ataque[e.posicao[0]][e.posicao[1]] == 9) alvos.add(e);
         return alvos;
     }
     public int[] sortearPosicaoValida(){
