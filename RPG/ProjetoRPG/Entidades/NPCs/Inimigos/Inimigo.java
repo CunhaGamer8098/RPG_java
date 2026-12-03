@@ -9,7 +9,6 @@ public abstract class Inimigo extends NPCs {
 
     protected Autonomia autonomia = new Autonomia();
 
-    public abstract void perseguir(Entidade jogador, Mapa mapa);
 
     @Override
     public void escolherAcao() {
@@ -26,7 +25,6 @@ public abstract class Inimigo extends NPCs {
         autonomia.executar(this, mapa);
     }
 
-    @Override
     public void perseguir(Entidade jogador, Mapa mapa) {
 
         Direcao movimento = mapa.calcularDirecao(this, jogador);

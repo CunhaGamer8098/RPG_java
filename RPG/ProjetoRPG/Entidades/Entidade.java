@@ -216,12 +216,32 @@ public abstract class Entidade {
 
         return quantidade == 0 ? 0 : soma / quantidade;
     }
-    public int calcularDefesaMagica(){
-        return (this.equipados.capacete_atual.def_mag +
-                this.equipados.peitoral_atual.def_mag +
-                this.equipados.luvas_atual.def_mag +
-                this.equipados.calcas_atual.def_mag +
-                this.equipados.botas_atual.def_mag) / 5;
+    public int calcularDefesaMagica() {
+
+        if (this.equipados == null) {
+            return 0;
+        }
+
+        int soma = 0;
+        int quantidade = 0;
+
+        Equipamentos[] armaduras = {
+                equipados.capacete_atual,
+                equipados.peitoral_atual,
+                equipados.luvas_atual,
+                equipados.calcas_atual,
+                equipados.botas_atual
+        };
+
+        for (Equipamentos equipamento : armaduras) {
+
+            if (equipamento != null) {
+                soma += equipamento.def_mag;
+                quantidade++;
+            }
+        }
+
+        return quantidade == 0 ? 0 : soma / quantidade;
     }
 
     public void receberDanoMagico(Magias magia_usada, Entidade atacante){  // era "Magia"

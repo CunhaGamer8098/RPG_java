@@ -49,12 +49,12 @@ public class Autonomia {
             if (tentarPesado &&
                     inimigo.temStaminaParaAtaqueDireita(true)) {
 
-                inimigo.ataqueDireitaPesado(mapa, direcao);
+                inimigo.atacarArmaDireitaPesado(mapa, direcao);
 
             }
             else if (inimigo.temStaminaParaAtaqueDireita(false)) {
 
-                inimigo.ataqueDireitaLeve(mapa, direcao);
+                inimigo.atacarArmaDireitaLeve(mapa, direcao);
 
             }
             else {
