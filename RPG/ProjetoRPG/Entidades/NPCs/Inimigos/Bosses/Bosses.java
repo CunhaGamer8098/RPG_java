@@ -32,6 +32,8 @@ public class Bosses extends Inimigo {
         this.exp_drop = inimigo.exp_drop;
         this.nivel = this.calcularMediaNivel();
         this.posicao = mapa.sortearPosicaoValida();
+        this.stamina_max = 100;
+        this.stamina_atual = this.stamina_max;
 
         this.atualizarStatusNivel();
 
@@ -64,10 +66,6 @@ public class Bosses extends Inimigo {
         return 4;
     }
 
-    @Override
-    public void escolherAcao() {
-
-    }
 
     @Override
     public int getMultiplicadorFisico() { return this.dano_fisico; }
@@ -75,10 +73,7 @@ public class Bosses extends Inimigo {
     @Override
     public int getMultiplicadorMagico() { return this.dano_magico; }
 
-    @Override
-    public void escolherAcao(Mapa mapa) {
 
-    }
     public void perseguir(Entidade jogador, Mapa mapa){
         Direcao movimento = mapa.calcularDirecao(jogador, this);
         switch (movimento){
@@ -95,13 +90,6 @@ public class Bosses extends Inimigo {
                 this.direita(mapa);
                 break;
         }
-    }
-
-    public void ataqueDireitaLeve(Entidade entidade, Mapa mapa, Direcao direcao){
-        entidade.atacarArmaDireitaLeve(mapa, direcao);
-    }
-    public void ataqueDireitaPesado(Entidade entidade, Mapa mapa, Direcao direcao){
-        entidade.atacarArmaDireitaPesado(mapa, direcao);
     }
 
 }

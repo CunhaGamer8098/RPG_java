@@ -32,9 +32,18 @@ public class InimigosDummys extends Inimigo {
         this.exp_drop = inimigo.exp_drop;
         this.drop_rate = inimigo.drop_rate;
         this.kit = inimigo.kit;
+
+        this.equipados = this.kit == null
+                ? null
+                : this.kit.criar();
+
+        this.stamina_max = 100;
+        this.stamina_atual = this.stamina_max;
         this.nivel = this.calcularMediaNivel();
         this.posicao = mapa.sortearPosicaoValida();
 
+        this.stamina_max = 100;
+        this.stamina_atual = this.stamina_max;
         this.atualizarStatusNivel();
 
     }
@@ -67,19 +76,12 @@ public class InimigosDummys extends Inimigo {
     }
 
     @Override
-    public void escolherAcao() {
-
-    }
-
-    @Override
     public int getMultiplicadorFisico() { return this.dano_fisico; }
 
     @Override
     public int getMultiplicadorMagico() { return this.dano_magico; }
 
-    public void escolherAcao(Mapa mapa) {
 
-    }
     public void perseguir(Entidade jogador, Mapa mapa){
         Direcao movimento = mapa.calcularDirecao(jogador, this);
         switch (movimento){

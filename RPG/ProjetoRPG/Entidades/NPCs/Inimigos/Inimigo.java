@@ -1,18 +1,57 @@
 package Entidades.NPCs.Inimigos;
 
 import Entidades.NPCs.NPCs;
+import Entidades.Entidade;
 import Mapas.Direcao;
 import Mapas.Mapa;
-import Entidades.Entidade;
 
 public abstract class Inimigo extends NPCs {
 
+    protected Autonomia autonomia = new Autonomia();
+
     public abstract void perseguir(Entidade jogador, Mapa mapa);
 
-    public void ataqueDireitaLeve(Entidade entidade, Mapa mapa, Direcao direcao){
-        entidade.atacarArmaDireitaLeve(mapa, direcao);
+    @Override
+    public void escolherAcao() {
+        // A ação precisa receber o mapa.
     }
-    public void ataqueDireitaPesado(Entidade entidade, Mapa mapa, Direcao direcao){
-        entidade.atacarArmaDireitaPesado(mapa, direcao);
+
+    @Override
+    public final void escolherAcao(Mapa mapa) {
+
+        if (!estaVivo()) {
+            return;
+        }
+
+        autonomia.executar(this, mapa);
+    }
+
+    @Override
+    public void perseguir(Entidade jogador, Mapa mapa) {
+
+        Direcao movimento = mapa.calcularDirecao(this, jogador);
+
+        if (movimento == null) {
+            return;
+        }
+
+        switch (movimento) {
+
+            case CIMA:
+                subir(mapa);
+                break;
+
+            case BAIXO:
+                descer(mapa);
+                break;
+
+            case ESQUERDA:
+                esquerda(mapa);
+                break;
+
+            case DIREITA:
+                direita(mapa);
+                break;
+        }
     }
 }

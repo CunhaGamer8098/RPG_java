@@ -30,18 +30,31 @@ public abstract class Personagem extends Entidade {
     }
 
     @Override
-    public void escolherAcao(Mapa mapa){
-        System.out.println("1 - movimentar;");
-        System.out.println("2 - atacar;");
-        System.out.println("3 - dados");
+    public void escolherAcao(Mapa mapa) {
+
+        System.out.println("1 - Movimentar");
+        System.out.println("2 - Atacar");
+        System.out.println("3 - Dados");
+
         int escolha = scanner.nextInt();
-        switch(escolha){
+
+        switch (escolha) {
+
             case 1:
                 movimentar(mapa);
+                break;
+
             case 2:
                 atacar(mapa);
-            default:
+                break;
+
+            case 3:
                 printarDados();
+                break;
+
+            default:
+                System.out.println("Opção inválida.");
+                break;
         }
     }
     public void movimentar(Mapa mapa){

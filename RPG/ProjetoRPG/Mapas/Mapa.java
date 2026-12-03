@@ -29,39 +29,89 @@ public class Mapa {
 
     Random random = new Random();
 
-    public Mapa(TiposDeMapa mapa){
-        this.lista_criaturas_no_mapa = new ArrayList<>();
-        this.mapa_antigo = mapa.matriz;
-        this.mapa_atual = new int [20][20];
-        this.mapa_ataque = new int [20][20];
+    public Mapa(TiposDeMapa mapa) {
 
+        this.lista_criaturas_no_mapa = new ArrayList<>();
+
+        this.mapa_antigo = mapa.matriz;
+        this.mapa_atual = new int[20][20];
+        this.mapa_ataque = new int[20][20];
+
+        resetarMapa();
     }
 
     public int[][] getMapa_atual() {
         return mapa_atual;
     }
 
-    public void desenhar_mapa(){
-        for (int i = 0; this.mapa_atual.length > i; i++){
-            for (int j  = 0; this.mapa_atual[i].length > j; j++){
-                if (mapa_ataque[i][j] == 7) {
-                    System.out.print("/xx/"); continue;
+    public void desenhar_mapa() {
+        desenhar(false);
+    }
+
+    public void desenhar_mapa_ataque() {
+        desenhar(true);
+    }
+
+    private void desenhar(boolean mostrarAtaque) {
+
+        for (int i = 0; i < mapa_atual.length; i++) {
+
+            for (int j = 0; j < mapa_atual[i].length; j++) {
+
+                int celula = mapa_atual[i][j];
+
+                if (mostrarAtaque && mapa_ataque[i][j] == 7) {
+
+                    // Mantém a identificação da entidade atingida
+                    if (celula == 2) {
+                        System.out.print("P1XX");
+                    }
+                    else if (celula == 4) {
+                        System.out.print("INXX");
+                    }
+                    else {
+                        System.out.print("/xx/");
+                    }
+
+                    continue;
                 }
-                if (mapa_atual[i][j] == 0){
-                    System.out.print("____");
-                } else if (mapa_atual[i][j] == 6) {
-                    System.out.print("[bd]");
-                } else if (mapa_atual[i][j] == 2) {
-                    System.out.print("-P1-");
-                } else if (mapa_atual[i][j] == 4) {
-                    System.out.print("-IN-");
-                }else if (mapa_atual[i][j] == 5) {
-                    System.out.print("-IT-");
-                }
-                else {
-                    System.out.print("||||");
+
+                switch (celula) {
+
+                    case 0:
+                        System.out.print("____");
+                        break;
+
+                    case 1:
+                        System.out.print("||||");
+                        break;
+
+                    case 2:
+                        System.out.print("-P1-");
+                        break;
+
+                    case 3:
+                        System.out.print("-AM-");
+                        break;
+
+                    case 4:
+                        System.out.print("-IN-");
+                        break;
+
+                    case 5:
+                        System.out.print("-IT-");
+                        break;
+
+                    case 6:
+                        System.out.print("[bd]");
+                        break;
+
+                    default:
+                        System.out.print("||||");
+                        break;
                 }
             }
+
             System.out.println();
         }
     }
@@ -130,15 +180,24 @@ public class Mapa {
 
     // Coloca a entidade sem resetar o mapa
     private void colocarNoMapa(Entidade entidade) {
+
+        if (!entidade.estaVivo()) {
+            return;
+        }
+
         int[] p = entidade.getPosicao();
+
         mapa_atual[p[0]][p[1]] = entidade.getCodigoMapa();
     }
 
     public void posicionarCriaturas() {
+
         resetarMapa();
-        for (Entidade e : lista_criaturas_no_mapa) {
-            colocarNoMapa(e);
+
+        for (Entidade entidade : lista_criaturas_no_mapa) {
+            colocarNoMapa(entidade);
         }
+
         desenhar_mapa();
     }
 
@@ -160,46 +219,72 @@ public class Mapa {
     public boolean posicaoValida(int linha, int coluna) {
         return posicaoValida(linha, coluna, null);
     }
-    public void posicionarAtaque(Entidade atacante, int[][] padrao, Direcao dir) {
-        mapa_ataque = new int[mapa_atual.length][mapa_atual[0].length];   // clears the previous attack
-        int[][] p = PadraoAtaque.girar(padrao, dir.ordinal());
-        int c = p.length / 2;
-        for (int i = 0; i < p.length; i++)
-            for (int j = 0; j < p[i].length; j++) {
-                if (p[i][j] != 1) continue;
-                int l = atacante.posicao[0] + (i - c);     // [0] = row
-                int col = atacante.posicao[1] + (j - c);   // [1] = column
-                if (dentro(l, col) && mapa_antigo[l][col] != 1) mapa_ataque[l][col] = 7;
-            }
-        alvosAtingidos(atacante);
-        desenhar_mapa_ataque();
-    }
-    public void desenhar_mapa_ataque(){
-        for (int i = 0; this.mapa_ataque.length > i; i++){
-            for (int j  = 0; this.mapa_ataque[i].length > j; j++){
-                if (mapa_ataque[i][j] == 7) {
-                    System.out.print("/xx/"); continue;
-                }
-                if (mapa_ataque[i][j] == 0){
-                    System.out.print("____");
-                } else if (mapa_ataque[i][j] == 9) {
-                    System.out.print("XXXX");
-                }
-                else {
-                    System.out.print("||||");
-                }
-            }
-            System.out.println();
+    public List<Entidade> posicionarAtaque(
+            Entidade atacante,
+            int[][] padrao,
+            Direcao direcao) {
+
+        mapa_ataque = new int[mapa_atual.length][mapa_atual[0].length];
+
+        if (direcao == null) {
+            return new ArrayList<>();
         }
+
+        int[][] padraoGirado = PadraoAtaque.girar(padrao, direcao.ordinal());
+        int centro = padraoGirado.length / 2;
+
+        for (int i = 0; i < padraoGirado.length; i++) {
+            for (int j = 0; j < padraoGirado[i].length; j++) {
+
+                // 9 representa uma célula X do padrão
+                if (padraoGirado[i][j] != 9) {
+                    continue;
+                }
+
+                int linha = atacante.getPosicao()[0] + (i - centro);
+                int coluna = atacante.getPosicao()[1] + (j - centro);
+
+                if (dentro(linha, coluna) && mapa_antigo[linha][coluna] != 1) {
+                    mapa_ataque[linha][coluna] = 7;
+                }
+            }
+        }
+
+        List<Entidade> alvos = alvosAtingidos(atacante);
+
+        desenhar_mapa_ataque();
+
+        return alvos;
     }
 
     private boolean dentro(int l, int c) {
         return l >= 0 && c >= 0 && l < mapa_atual.length && c < mapa_atual[0].length;
     }
     public List<Entidade> alvosAtingidos(Entidade atacante) {
+
         List<Entidade> alvos = new ArrayList<>();
-        for (Entidade e : lista_criaturas_no_mapa)
-            if (e != atacante && mapa_ataque[e.posicao[0]][e.posicao[1]] == 9) alvos.add(e);
+
+        for (Entidade entidade : lista_criaturas_no_mapa) {
+
+            if (entidade == atacante
+                    || !entidade.estaVivo()
+                    || entidade.getCodigoMapa() == atacante.getCodigoMapa()) {
+                continue;
+            }
+
+            int linha = entidade.getPosicao()[0];
+            int coluna = entidade.getPosicao()[1];
+
+            if (!dentro(linha, coluna)) {
+                continue;
+            }
+
+            if (mapa_ataque[linha][coluna] == 7) {
+                alvos.add(entidade);
+            }
+
+        }
+
         return alvos;
     }
     public int[] sortearPosicaoValida(){
@@ -212,30 +297,29 @@ public class Mapa {
         return new int[]{posicaoX, posicaoY};
 
     }
-    public Direcao calcularDirecao (Entidade vitima, Entidade atacante){
-        // Em funcão do eixo X
-        int distanciaX = atacante.getPosicao()[0] - vitima.getPosicao()[0];
-        // Em função do eixo Y
-        int distanciaY = atacante.getPosicao()[1] - vitima.getPosicao()[1];
-        if (distanciaX > 0 && distanciaY == 0){
-            return Direcao.CIMA;
-        }
-        else if(distanciaX < 0 && distanciaY == 0){
-            return Direcao.BAIXO;
+    public Direcao calcularDirecao(Entidade origem, Entidade destino) {
+
+        int diferencaLinha =
+                destino.getPosicao()[0] - origem.getPosicao()[0];
+
+        int diferencaColuna =
+                destino.getPosicao()[1] - origem.getPosicao()[1];
+
+        if (diferencaLinha == 0 && diferencaColuna == 0) {
+            return null;
         }
 
-        else if(distanciaX == 0 && distanciaY > 0){
-            return Direcao.DIREITA;
+        // Prioriza o eixo com maior distância.
+        if (Math.abs(diferencaLinha) >= Math.abs(diferencaColuna)) {
+
+            return diferencaLinha < 0
+                    ? Direcao.CIMA
+                    : Direcao.BAIXO;
         }
-        else if(distanciaX == 0 && distanciaY < 0){
-            return Direcao.ESQUERDA;
-        }
-        else if(distanciaX == distanciaY){
-            return null;
-        }
-        else {
-            return null;
-        }
+
+        return diferencaColuna < 0
+                ? Direcao.ESQUERDA
+                : Direcao.DIREITA;
     }
     public Player getPlayer(){
         for (Entidade entidade: lista_criaturas_no_mapa){

@@ -1,45 +1,79 @@
 package Entidades.NPCs.Inimigos;
 
-import Entidades.NPCs.NPCs;
 import Entidades.Player.Classes.Player;
 import Mapas.Direcao;
 import Mapas.Mapa;
-import Entidades.Entidade;
+
 import java.util.Random;
 
-public abstract class Autonomia extends Inimigo{
-    Random random = new Random();
+public class Autonomia {
 
+    private final Random random = new Random();
 
-    public void escolherAcao(Inimigo inimigo, Mapa mapa){
+    public void executar(Inimigo inimigo, Mapa mapa) {
+
         Player jogador = mapa.getPlayer();
-        if (jogador == null){
+
+        if (jogador == null || !jogador.estaVivo() || !inimigo.estaVivo()) {
             return;
         }
+
+        int diferencaLinha =
+                jogador.getPosicao()[0] - inimigo.getPosicao()[0];
+
+        int diferencaColuna =
+                jogador.getPosicao()[1] - inimigo.getPosicao()[1];
+
         int distancia = calcularDistancia(
-            inimigo.getPosicao(),
-            jogador.getPosicao()
+                inimigo.getPosicao(),
+                jogador.getPosicao()
         );
-        if ( distancia<=2) {
-            int ataque = random.nextInt(2);
-            switch(ataque){
-                case 0:
-                    inimigo.ataqueDireitaLeve(inimigo, mapa, mapa.calcularDirecao(jogador, inimigo));
-                    break;
-                case 1:
-                    inimigo.ataqueDireitaPesado(inimigo, mapa, mapa.calcularDirecao(jogador, inimigo));
-                    break;
+
+        Direcao direcao = mapa.calcularDirecao(inimigo, jogador);
+
+        // Por enquanto, o inimigo só ataca quando está alinhado
+        // horizontal ou verticalmente com o jogador.
+        boolean alinhado = diferencaLinha == 0 || diferencaColuna == 0;
+
+        if (distancia > 0 && distancia <= 2 && alinhado) {
+
+            // Animais e monstros sem armas utilizam ataque natural.
+            if (!inimigo.temArmaDireita()) {
+                inimigo.atacarDesarmado(mapa, direcao);
+                return;
             }
+
+            // 25% de chance de tentar um ataque pesado.
+            boolean tentarPesado = random.nextInt(4) == 0;
+
+            if (tentarPesado &&
+                    inimigo.temStaminaParaAtaqueDireita(true)) {
+
+                inimigo.ataqueDireitaPesado(mapa, direcao);
+
+            }
+            else if (inimigo.temStaminaParaAtaqueDireita(false)) {
+
+                inimigo.ataqueDireitaLeve(mapa, direcao);
+
+            }
+            else {
+
+                inimigo.recuperarStamina(10);
+            }
+
         }
         else {
+
             inimigo.perseguir(jogador, mapa);
         }
     }
-    public int calcularDistancia(int[] atacante, int[] vitima){
-         // Em funcão do eixo X
-        int distanciaX = atacante[0] - vitima[0];
-        // Em função do eixo Y
-        int distanciaY = atacante[1] - vitima[1];
-        return (distanciaX+distanciaY)/2;
+
+    public int calcularDistancia(int[] atacante, int[] vitima) {
+
+        int distanciaLinha = Math.abs(atacante[0] - vitima[0]);
+        int distanciaColuna = Math.abs(atacante[1] - vitima[1]);
+
+        return distanciaLinha + distanciaColuna;
     }
 }
