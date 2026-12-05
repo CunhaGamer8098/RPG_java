@@ -4,8 +4,11 @@ import Entidades.Player.Classes.Player;
 import Mapas.Mapa;
 
 import java.util.ArrayList;
+import java.util.Scanner;
 
 public class Turnos {
+
+    Scanner scanner = new Scanner(System.in);
 
     private final Mapa mapa;
 
@@ -66,6 +69,7 @@ public class Turnos {
             System.out.println("\n===== DERROTA =====");
             System.out.println("O jogador foi derrotado.");
         }
+        String entrada = scanner.nextLine();
     }
 
     private boolean existemInimigosVivos() {

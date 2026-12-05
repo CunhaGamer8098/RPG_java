@@ -4,16 +4,18 @@ package Entidades.NPCs.Inimigos;
 //Modelo 2 ataque que pega as 3 casas da frente do personagem
 //modelo 3 Ocorre na área selecionada quanto maior mais se aproxima de um círculo
 
+import Itens.Magias.ModeloMagias;
+
 public enum TipoMagias {
-    PROJETIL_LONGO(1),
-    ATAQUE_CORPO(2),
-    ATAQUE_AREA(3),
-    CURA(3),// destinar o encantamento para mais de uma pessoa com direito a repetição
-    FORTALECIMENTOS(3); // destinar o encantamento para mais de uma pessoa com direito a repetição
+    PROJETIL_LONGO(ModeloMagias.M1),
+    ATAQUE_CORPO(ModeloMagias.M2),
+    ATAQUE_AREA(ModeloMagias.M3),
+    CURA(ModeloMagias.M4),// destinar o encantamento para mais de uma pessoa com direito a repetição
+    FORTALECIMENTOS(ModeloMagias.M4); // destinar o encantamento para mais de uma pessoa com direito a repetição
 
-    public int modelo_magia;
+    public ModeloMagias modelo_magia;
 
-    TipoMagias(int modelo_magia){
+    TipoMagias(ModeloMagias modelo_magia){
         this.modelo_magia = modelo_magia;
     }
 }

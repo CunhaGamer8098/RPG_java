@@ -1,8 +1,6 @@
-package Itens.Armas.Magias;
+package Itens.Magias;
 
 import Entidades.NPCs.Inimigos.TipoMagias;
-
-import java.util.concurrent.atomic.AtomicReferenceArray;
 
 // gastos de 1 até 10
 
@@ -46,7 +44,7 @@ public enum MagiasListas {
     int defesa;
     int gasto;
 
-    int modelo_magia;
+    ModeloMagias modelo_magia;
 
     int codigo_item;
 

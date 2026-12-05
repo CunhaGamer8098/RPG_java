@@ -1,14 +1,11 @@
 package Entidades;
 
-import Entidades.Player.Classes.Classes;
 import Entidades.Player.Estado;
 import Itens.Armas.Armas;
-import Itens.Armas.ArmasListas;
-import Itens.Armas.Magias.Magias;
+import Itens.Magias.Magias;
 import Itens.Armas.PadraoAtaque;
 import Itens.Equipados;
 import Itens.Equipamentos.Equipamentos;
-import Itens.Equipamentos.ListasEquipamentos;
 import Mapas.Direcao;
 import Mapas.Mapa;
 

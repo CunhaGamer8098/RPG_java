@@ -1,6 +1,4 @@
-package Itens.Armas.Magias;
-
-import Itens.Equipados;
+package Itens.Magias;
 
 public class Magias {
     String nome;
@@ -9,7 +7,7 @@ public class Magias {
     int alcance;
     public int dano;
     int defesa;
-    int modelo_magia;
+    ModeloMagias modelo_magia;
     int id_coisa;
 
     public Magias(MagiasListas magia){
